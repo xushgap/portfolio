@@ -1,13 +1,13 @@
-export type Lang = "uz" | "en";
+export type Lang = "uz" | "en" | "ru";
 export type L = Record<Lang, string>;
 
 export const profile = {
   name: "Shohjahon Bekchanov",
   role: {
     uz: "Full-stack dasturchi",
-    en: "Full-Stack Developer",
+    en: "Full-Stack Developer", ru: "Full-stack разработчик",
   } as L,
-  location: { uz: "Xiva, Xorazm, O'zbekiston", en: "Khiva, Khorezm, Uzbekistan" } as L,
+  location: { uz: "Xiva, Xorazm, O'zbekiston", en: "Khiva, Khorezm, Uzbekistan", ru: "Хива, Хорезм, Узбекистан" } as L,
   bio: {
     uz: [
       "Salom! Men Shohjahon Bekchanov, O'zbekistonning Xiva shahridan bo'lgan full-stack yo'nalishidagi dasturchiman. Texnologiyalar, dizayn va yangi raqamli mahsulotlar yaratishga qiziqaman.",
@@ -21,26 +21,30 @@ export const profile = {
       "My projects emphasize clear interfaces, responsive design, and practical functionality. I'm also interested in AI integration, automation, and interactive web experiences.",
       "I'm currently developing my skills, improving my personal projects, and working toward collaborating with international clients. I also offer freelance services on Fiverr.",
     ],
+    ru: ["Привет! Я Шохжахон Бекчанов, full-stack разработчик из Хивы, Узбекистан. Интересуюсь технологиями, дизайном и созданием новых цифровых продуктов.",
+      "Занимаюсь всем процессом разработки: от идеи и дизайна интерфейса до фронтенда, бэкенда и базы данных. Создаю современные сайты, лендинги, Telegram-боты, мини-приложения, CRM-системы и SaaS-платформы.",
+      "В своих проектах уделяю внимание понятным интерфейсам, адаптивному дизайну и практичной функциональности. Также интересуюсь интеграцией ИИ, автоматизацией и интерактивными веб-приложениями.",
+      "Сейчас развиваю навыки, совершенствую личные проекты и стремлюсь к сотрудничеству с международными клиентами. Также предлагаю услуги на Fiverr."],
   } as Record<Lang, string[]>,
 
   facts: [
     {
-      key: { uz: "Hozir", en: "Currently" } as L,
-      value: { uz: "Full-stack yo'nalishida o'qiyapman va ishlayapman", en: "Learning & developing in full-stack" } as L,
+      key: { uz: "Hozir", en: "Currently", ru: "Сейчас" } as L,
+      value: { uz: "Full-stack yo'nalishida o'qiyapman va ishlayapman", en: "Learning & developing in full-stack", ru: "Учусь и работаю в сфере full-stack разработки" } as L,
     },
     {
-      key: { uz: "Shuningdek", en: "Also" } as L,
-      value: { uz: "Telegram bot development", en: "Telegram bot development" } as L,
+      key: { uz: "Shuningdek", en: "Also", ru: "Также" } as L,
+      value: { uz: "Telegram bot development", en: "Telegram bot development", ru: "Разработка Telegram-ботов" } as L,
     },
     {
-      key: { uz: "Joylashuv", en: "Based in" } as L,
-      value: { uz: "Xiva, Xorazm, O'zbekiston", en: "Khiva, Khorezm, Uzbekistan" } as L,
+      key: { uz: "Joylashuv", en: "Based in", ru: "Местоположение" } as L,
+      value: { uz: "Xiva, Xorazm, O'zbekiston", en: "Khiva, Khorezm, Uzbekistan", ru: "Хива, Хорезм, Узбекистан" } as L,
     },
     {
-      key: { uz: "Yo'nalish", en: "Focus" } as L,
+      key: { uz: "Yo'nalish", en: "Focus", ru: "Направление" } as L,
       value: {
         uz: "Full-stack · Web Apps · CRM · SaaS · Telegram Bots · AI",
-        en: "Full-stack · Web Apps · CRM · SaaS · Telegram Bots · AI",
+        en: "Full-stack · Web Apps · CRM · SaaS · Telegram Bots · AI", ru: "Full-stack · Веб-приложения · CRM · SaaS · Telegram-боты · ИИ",
       } as L,
     },
   ],
@@ -73,14 +77,15 @@ export const projects: Project[] = [
     stack: ["Next.js", "Supabase", "Groq", "Telegram Bot API"],
     summary: {
       uz: "O‘zbekistonda fastfud va kombo narxlarini sayt yoki Telegram orqali solishtiring.",
-      en: "Compare fast food and combo prices across Uzbekistan on the web or Telegram.",
+      en: "Compare fast food and combo prices across Uzbekistan on the web or Telegram.", ru: "Сравнивайте цены на фастфуд и комбо-наборы по Узбекистану на сайте или в Telegram.",
     },
     body: {
       uz: ["Shahar va byudjetingizni yozing. FoodRadar AI restoran menyularidan mos taomlarni narxi va manbasi bilan topadi. Katalogda mos taom bo‘lmasa, internetdan menyu qidiradi."],
       en: ["Enter your city and budget to find dishes with prices and menu sources. When the catalog has no match, FoodRadar AI searches for menus on the web."],
+    ru: ["Укажите город и бюджет, чтобы найти блюда с ценами и ссылками на меню. Если в каталоге нет подходящего варианта, FoodRadar AI ищет меню в интернете."],
     },
     live: "https://foodradar-ai-uz.vercel.app/",
-    liveLabel: { uz: "Saytni ochish", en: "Open website" },
+    liveLabel: { uz: "Saytni ochish", en: "Open website", ru: "Открыть сайт" },
     telegram: "https://t.me/FoodRadar_AiBot",
   },
   {
@@ -90,7 +95,7 @@ export const projects: Project[] = [
     stack: ["Web App", "JavaScript", "Supabase", "PostgreSQL", "Google OAuth", "Vercel"],
     summary: {
       uz: "Ingliz tilini o‘rganish va o‘quv guruhlarini boshqarish uchun interaktiv platforma",
-      en: "An interactive platform for learning English and managing study groups",
+      en: "An interactive platform for learning English and managing study groups", ru: "Интерактивная платформа для изучения английского языка и управления учебными группами",
     },
     body: {
       uz: [
@@ -101,9 +106,11 @@ export const projects: Project[] = [
         "NextGen English is a web platform for English learners and teachers. It brings together group-based registration, attendance, assignments, grading, rankings and support messages.",
         "It includes book- and unit-based vocabulary practice for the 4000 Essential English Words series, irregular verbs, quizzes and a mobile-friendly Word Runner game. The responsive interface connects to Supabase for data storage.",
       ],
+    ru: ["NextGen English — веб-платформа для изучающих английский язык и преподавателей. Включает регистрацию по группам, учёт посещаемости, задания, оценки, рейтинг и переписку с поддержкой.",
+      "Включает изучение слов по книгам и разделам серии 4000 Essential English Words, неправильные глаголы, тесты и мобильную игру Word Runner. Адаптивный интерфейс использует Supabase для хранения данных."],
     },
     live: "https://nextgen-english.vercel.app",
-    liveLabel: { uz: "Saytni ochish", en: "Live demo" } as L,
+    liveLabel: { uz: "Saytni ochish", en: "Live demo", ru: "Открыть сайт" } as L,
   },
   {
     slug: "uzbecards",
@@ -112,7 +119,7 @@ export const projects: Project[] = [
     stack: ["Telegram Mini App", "Card Game", "Multiplayer", "Web Development"],
     summary: {
       uz: "Do'stlar va boshqa o'yinchilar bilan karta o'ynash uchun Telegram Mini App",
-      en: "A Telegram Mini App for playing cards with friends and online players",
+      en: "A Telegram Mini App for playing cards with friends and online players", ru: "Мини-приложение Telegram для карточных игр с друзьями и другими игроками",
     },
     body: {
       uz: [
@@ -123,9 +130,11 @@ export const projects: Project[] = [
         "UzbeCards is a card game built as a Telegram Mini App, with modes for playing with friends and finding online opponents.",
         "The project includes player profiles, rankings, card skins and alternative play modes when no online opponent is found.",
       ],
+    ru: ["UzbeCards — карточная игра в формате мини-приложения Telegram с режимами игры с друзьями и поиска соперников онлайн.",
+      "В проекте есть профили игроков, рейтинг, оформление карт и альтернативные режимы игры, если соперник не найден."],
     },
     live: "https://t.me/UzbeCards_Bot",
-    liveLabel: { uz: "Telegramda ochish", en: "Open in Telegram" } as L,
+    liveLabel: { uz: "Telegramda ochish", en: "Open in Telegram", ru: "Открыть в Telegram" } as L,
   },
   {
     slug: "uzbek-cuisine",
@@ -134,7 +143,7 @@ export const projects: Project[] = [
     stack: ["Web Development"],
     summary: {
       uz: "O'zbek milliy taomlari haqida web loyiha",
-      en: "A web project about Uzbek national cuisine",
+      en: "A web project about Uzbek national cuisine", ru: "Веб-проект об узбекской национальной кухне",
     },
     body: {
       uz: [
@@ -145,9 +154,11 @@ export const projects: Project[] = [
         "A web project that presents information about Uzbek national dishes and cuisine.",
         "Each dish is laid out in a clean, readable way — the goal was for visitors to find what they're looking for quickly.",
       ],
+    ru: ["Веб-проект, знакомящий с национальными блюдами и кухней Узбекистана.",
+      "Информация о каждом блюде представлена в понятном и удобном формате, чтобы посетители могли быстро найти нужное."],
     },
     live: "https://uzbekcuisine.vercel.app/",
-    liveLabel: { uz: "Saytni ochish", en: "Live demo" } as L,
+    liveLabel: { uz: "Saytni ochish", en: "Live demo", ru: "Открыть сайт" } as L,
   },
   {
     slug: "viruschecker",
@@ -156,7 +167,7 @@ export const projects: Project[] = [
     stack: ["Python", "Telegram Bot", "VirusTotal API"],
     summary: {
       uz: "Fayllarni xavfsizlik uchun tekshiruvchi Telegram bot",
-      en: "A Telegram bot that scans files for threats",
+      en: "A Telegram bot that scans files for threats", ru: "Telegram-бот для проверки файлов на угрозы",
     },
     body: {
       uz: [
@@ -167,9 +178,11 @@ export const projects: Project[] = [
         "Scans files sent by the user through VirusTotal and returns a security analysis.",
         "The bot takes a file, passes it to the API and reports the result in a readable form — showing what each antivirus engine flagged.",
       ],
+    ru: ["Проверяет отправленные пользователем файлы через VirusTotal и возвращает результаты анализа безопасности.",
+      "Бот принимает файл, передаёт его в API и показывает результаты в удобном виде, включая выводы антивирусных движков."],
     },
     live: "https://t.me/VirusCheck_robot",
-    liveLabel: { uz: "Telegramda ochish", en: "Open in Telegram" } as L,
+    liveLabel: { uz: "Telegramda ochish", en: "Open in Telegram", ru: "Открыть в Telegram" } as L,
   },
   {
     slug: "pmml",
@@ -178,7 +191,7 @@ export const projects: Project[] = [
     stack: ["Telegram Bot", "AI"],
     summary: {
       uz: "Suhbatdosh Telegram bot",
-      en: "A Telegram bot built for conversation",
+      en: "A Telegram bot built for conversation", ru: "Telegram-бот для общения",
     },
     body: {
       uz: [
@@ -189,9 +202,11 @@ export const projects: Project[] = [
         "A Telegram bot built to have conversations with the user.",
         "The goal wasn't to be another AI assistant, but to actually talk like a companion — not a tool that answers queries, but a bot you can chat with.",
       ],
+    ru: ["Telegram-бот, созданный для общения с пользователем.",
+      "Цель — не очередной ИИ-помощник, а полноценный собеседник, с которым можно просто поговорить."],
     },
     live: "https://t.me/pmml_aibot",
-    liveLabel: { uz: "Telegramda ochish", en: "Open in Telegram" } as L,
+    liveLabel: { uz: "Telegramda ochish", en: "Open in Telegram", ru: "Открыть в Telegram" } as L,
   },
   {
     slug: "pmml-landing",
@@ -200,7 +215,7 @@ export const projects: Project[] = [
     stack: ["React", "TypeScript", "Vite", "Three.js", "3D Animation"],
     summary: {
       uz: "PMML suhbatdosh bot uchun 3D animatsiyali landing page",
-      en: "A 3D animated landing page for the PMML chat companion",
+      en: "A 3D animated landing page for the PMML chat companion", ru: "Лендинг с 3D-анимацией для чат-бота PMML",
     },
     body: {
       uz: [
@@ -211,9 +226,11 @@ export const projects: Project[] = [
         "A dedicated landing page introducing PMML, a Telegram chat companion. The goal is to express the bot's conversational personality through a modern, memorable visual experience.",
         "The project uses React, TypeScript and Three.js for 3D visuals and interactive animation, with a black-and-green palette and a visual style built around the PMML brand.",
       ],
+    ru: ["Отдельный лендинг для знакомства с PMML — собеседником в Telegram. Цель — передать характер бота через современный и запоминающийся визуальный дизайн.",
+      "В проекте используются React, TypeScript и Three.js для 3D-визуализации и интерактивной анимации. Чёрно-зелёная палитра и визуальный стиль соответствуют бренду PMML."],
     },
     live: "https://pmml-chatbot.vercel.app",
-    liveLabel: { uz: "Saytni ochish", en: "Live demo" } as L,
+    liveLabel: { uz: "Saytni ochish", en: "Live demo", ru: "Открыть сайт" } as L,
   },
   {
     slug: "botforge",
@@ -222,7 +239,7 @@ export const projects: Project[] = [
     stack: ["SaaS", "Web Development", "Telegram Bots", "Supabase", "Vercel"],
     summary: {
       uz: "Telegram botlarini yaratish va boshqarish uchun SaaS platforma",
-      en: "A SaaS platform for creating and managing Telegram bots",
+      en: "A SaaS platform for creating and managing Telegram bots", ru: "SaaS-платформа для создания и управления Telegram-ботами",
     },
     body: {
       uz: [
@@ -233,23 +250,25 @@ export const projects: Project[] = [
         "BotForge is a web platform designed to simplify creating and managing Telegram bots.",
         "The project focuses on an accessible interface, bot configuration workflows and cloud-based infrastructure.",
       ],
+    ru: ["BotForge — веб-платформа, упрощающая создание и управление Telegram-ботами.",
+      "В проекте основной акцент сделан на понятном интерфейсе, настройке ботов и облачной инфраструктуре."],
     },
     live: "https://botforge-creator.vercel.app/",
-    liveLabel: { uz: "Saytni ochish", en: "Live demo" } as L,
+    liveLabel: { uz: "Saytni ochish", en: "Live demo", ru: "Открыть сайт" } as L,
   },
 ];
 
 export const ui = {
-  contact: { uz: "Bog'lanish", en: "Get in touch" } as L,
+  contact: { uz: "Bog'lanish", en: "Get in touch", ru: "Связаться со мной" } as L,
   contactNote: {
     uz: "Loyiha, hamkorlik yoki shunchaki savol bo'lsa — yozing.",
-    en: "Got a project, an offer or just a question? Write to me.",
+    en: "Got a project, an offer or just a question? Write to me.", ru: "Есть проект, предложение или вопрос? Напишите мне.",
   } as L,
-  stack: { uz: "Texnologiyalar", en: "Stack" } as L,
-  sourceCode: { uz: "Kodi", en: "Source" } as L,
-  files: { uz: "ta loyiha", en: "projects" } as L,
+  stack: { uz: "Texnologiyalar", en: "Stack", ru: "Технологии" } as L,
+  sourceCode: { uz: "Kodi", en: "Source", ru: "Исходный код" } as L,
+  files: { uz: "ta loyiha", en: "projects", ru: "проектов" } as L,
   hint: {
     uz: "Papkani oching, oynalarni suring",
-    en: "Open a folder, drag the windows",
+    en: "Open a folder, drag the windows", ru: "Откройте папку и перемещайте окна",
   } as L,
 };

@@ -48,9 +48,9 @@ function About() {
       </ul>
 
       <section className="rounded-xl border border-slate-200 bg-white p-5">
-        <h2 className="text-[15px] font-semibold text-slate-900">Curriculum Vitae</h2>
-        <p className="mt-1 text-[13px] text-slate-500">{lang === "uz" ? "CV ni brauzerda ko'ring yoki PDF sifatida saqlang." : "View my CV online or save it as a PDF."}</p>
-        <a href="/cv" target="_blank" rel="noreferrer" className="mt-3 inline-flex rounded-lg bg-slate-900 px-4 py-2 text-[13px] font-medium text-white hover:bg-slate-700">{lang === "uz" ? "CV ni ochish / PDF saqlash" : "View CV / Save PDF"} →</a>
+        <h2 className="text-[15px] font-semibold text-slate-900">{lang === "ru" ? "Резюме" : "Curriculum Vitae"}</h2>
+        <p className="mt-1 text-[13px] text-slate-500">{lang === "uz" ? "CV ni brauzerda ko'ring yoki PDF sifatida saqlang." : lang === "ru" ? "Посмотрите резюме онлайн или сохраните его в PDF." : "View my CV online or save it as a PDF."}</p>
+        <a href="/cv" target="_blank" rel="noreferrer" className="mt-3 inline-flex rounded-lg bg-slate-900 px-4 py-2 text-[13px] font-medium text-white hover:bg-slate-700">{lang === "uz" ? "CV ni ochish / PDF saqlash" : lang === "ru" ? "Открыть резюме / сохранить PDF" : "View CV / Save PDF"} →</a>
       </section>
 
       {/* contact lives at the bottom of the bio */}
@@ -147,11 +147,11 @@ function ProjectView({ slug }: { slug: string }) {
             rel="noreferrer"
             className="inline-block rounded-lg bg-slate-900 px-4 py-2 text-[13px] font-medium text-white transition hover:bg-slate-700"
           >
-            {(p.liveLabel ?? { uz: "Ochish", en: "Open" })[lang]} →
+            {(p.liveLabel ?? { uz: "Ochish", en: "Open", ru: "Открыть" })[lang]} →
           </a>
           {p.telegram && (
             <a href={p.telegram} target="_blank" rel="noreferrer" className="inline-block rounded-lg border border-slate-300 px-4 py-2 text-[13px] font-medium hover:bg-slate-100">
-              {lang === "uz" ? "Telegram botni ochish" : "Open Telegram bot"} →
+              {lang === "uz" ? "Telegram botni ochish" : lang === "ru" ? "Открыть Telegram-бота" : "Open Telegram bot"} →
             </a>
           )}
         </div>
@@ -162,15 +162,15 @@ function ProjectView({ slug }: { slug: string }) {
 
 /* ---------- registry ---------- */
 
-export function titleFor(id: AppId, lang: "uz" | "en"): string {
+export function titleFor(id: AppId, lang: "uz" | "en" | "ru"): string {
   if (id.startsWith("project:")) {
     const p = projects.find((x) => x.slug === id.slice(8));
     return p ? `${p.name}.md` : "unknown";
   }
-  if (id === "about") return lang === "uz" ? "Men-haqimda.md" : "About.md";
-  if (id === "projects") return lang === "uz" ? "Loyihalar" : "Projects";
-  if (id === "comments") return lang === "uz" ? "Izohlar" : "Comments";
-  if (id === "order") return lang === "uz" ? "Buyurtma berish" : "Start a project";
+  if (id === "about") return lang === "uz" ? "Men-haqimda.md" : lang === "ru" ? "Обо-мне.md" : "About.md";
+  if (id === "projects") return lang === "uz" ? "Loyihalar" : lang === "ru" ? "Проекты" : "Projects";
+  if (id === "comments") return lang === "uz" ? "Izohlar" : lang === "ru" ? "Отзывы" : "Comments";
+  if (id === "order") return lang === "uz" ? "Buyurtma berish" : lang === "ru" ? "Заказать проект" : "Start a project";
   return id;
 }
 

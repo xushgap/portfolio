@@ -47,7 +47,7 @@ export default function Phone() {
       <div className="relative z-20 flex items-center justify-between px-6 pt-3 text-[13px] font-semibold">
         <Clock light={dark} dark={!dark} />
         <div className="flex items-center gap-2">
-          <select aria-label={lang === "uz" ? "Fon" : "Wallpaper"} value={wp.id} onChange={e => setWallpaper(e.target.value)} className="max-w-[100px] rounded-md bg-black/25 px-1 py-1 text-[11px] text-white"><option disabled value="">{lang === "uz" ? "Fon" : "Wallpaper"}</option>{wallpapers.map(w => <option key={w.id} value={w.id} className="bg-slate-900">{w.name[lang]}</option>)}</select>
+          <select aria-label={lang === "uz" ? "Fon" : lang === "ru" ? "Обои" : "Wallpaper"} value={wp.id} onChange={e => setWallpaper(e.target.value)} className="max-w-[100px] rounded-md bg-black/25 px-1 py-1 text-[11px] text-white"><option disabled value="">{lang === "uz" ? "Fon" : lang === "ru" ? "Обои" : "Wallpaper"}</option>{wallpapers.map(w => <option key={w.id} value={w.id} className="bg-slate-900">{w.name[lang]}</option>)}</select>
           <ThemeSwitch />
           <LangSwitch dark={!dark} />
           <span className={`text-[11px] ${dark ? "text-white/70" : "text-slate-500"}`}>▮▮▮</span>

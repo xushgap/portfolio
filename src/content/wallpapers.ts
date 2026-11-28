@@ -1,6 +1,6 @@
 export type Wallpaper = {
   id: string;
-  name: { uz: string; en: string };
+  name: { uz: string; en: string; ru: string };
   swatch: string;
   css: string;
   mobileCss: string;
@@ -16,8 +16,8 @@ const photo = (id: string, name: Wallpaper["name"], fallback: string): Wallpaper
   swatch: `url("/wallpapers/${id}-thumb.webp") center / cover no-repeat ${fallback}`,
 });
 export const wallpapers = [
-  photo("big-sur-night", { uz: "Big Sur", en: "Big Sur" }, "#101e35"),
-  photo("mojave-night", { uz: "Mojave Tun", en: "Mojave Night" }, "#172338"),
+  photo("big-sur-night", { uz: "Big Sur", en: "Big Sur", ru: "Big Sur" }, "#101e35"),
+  photo("mojave-night", { uz: "Mojave Tun", en: "Mojave Night", ru: "Ночной Мохаве" }, "#172338"),
 ];
 export const defaultWallpaper = wallpapers[0].id;
 export function getWallpaper(id: string): Wallpaper {

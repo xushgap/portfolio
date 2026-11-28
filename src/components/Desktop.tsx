@@ -103,8 +103,8 @@ function Window({ w, bounds }: { w: WindowState; bounds: React.RefObject<HTMLDiv
           <button
             onPointerDown={(e) => e.stopPropagation()}
             onClick={() => close(w.id)}
-            aria-label={lang === "uz" ? "Yopish" : "Close"}
-            title={lang === "uz" ? "Yopish" : "Close"}
+            aria-label={lang === "uz" ? "Yopish" : lang === "ru" ? "Закрыть" : "Close"}
+            title={lang === "uz" ? "Yopish" : lang === "ru" ? "Закрыть" : "Close"}
             className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#ff5f57] text-[8px] font-bold leading-none text-[#7a0b06] opacity-100 transition hover:brightness-95"
           >
             <span className="opacity-0 transition group-hover/bar:opacity-100">✕</span>
@@ -112,8 +112,8 @@ function Window({ w, bounds }: { w: WindowState; bounds: React.RefObject<HTMLDiv
           <button
             onPointerDown={(e) => e.stopPropagation()}
             onClick={() => minimize(w.id)}
-            aria-label={lang === "uz" ? "Yig'ish" : "Minimize"}
-            title={lang === "uz" ? "Yig'ish" : "Minimize"}
+            aria-label={lang === "uz" ? "Yig'ish" : lang === "ru" ? "Свернуть" : "Minimize"}
+            title={lang === "uz" ? "Yig'ish" : lang === "ru" ? "Свернуть" : "Minimize"}
             className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#febc2e] text-[9px] font-bold leading-none text-[#7a5200] transition hover:brightness-95"
           >
             <span className="opacity-0 transition group-hover/bar:opacity-100">–</span>
@@ -153,7 +153,7 @@ function WallpaperPicker({ dark }: { dark: boolean }) {
           className="h-3 w-3 rounded-full border border-white/40"
           style={{ background: getWallpaper(current).swatch }}
         />
-        {lang === "uz" ? "Fon" : "Wallpaper"}
+        {lang === "uz" ? "Fon" : lang === "ru" ? "Обои" : "Wallpaper"}
       </button>
 
       {open && (
@@ -187,7 +187,7 @@ function WallpaperPicker({ dark }: { dark: boolean }) {
                 }}
                 className="w-full rounded-lg px-2 py-1.5 text-left text-[12px] text-slate-500 transition hover:bg-slate-100"
               >
-                {lang === "uz" ? "Ikonkalarni tartiblash" : "Tidy up icons"}
+                {lang === "uz" ? "Ikonkalarni tartiblash" : lang === "ru" ? "Упорядочить значки" : "Tidy up icons"}
               </button>
             </div>
           </div>
