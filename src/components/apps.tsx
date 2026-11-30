@@ -72,7 +72,6 @@ function About() {
             </li>
           ))}
         </ul>
-        <p className="text-[12px] text-slate-500">{lang === "uz" ? "Kurs sahifasi (sertifikat emas): " : lang === "ru" ? "Страница курса (не сертификат): " : "Course page (not a certificate): "}<a href="https://www.coursera.org/learn/gpt-vision/home/module/2" target="_blank" rel="noopener noreferrer" className="font-medium underline">GPT Vision</a></p>
       </section>
 
       {/* contact lives at the bottom of the bio */}
