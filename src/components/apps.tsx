@@ -53,6 +53,28 @@ function About() {
         <a href="/cv" target="_blank" rel="noreferrer" className="mt-3 inline-flex rounded-lg bg-slate-900 px-4 py-2 text-[13px] font-medium text-white hover:bg-slate-700">{lang === "uz" ? "CV ni ochish / PDF saqlash" : lang === "ru" ? "Открыть резюме / сохранить PDF" : "View CV / Save PDF"} →</a>
       </section>
 
+      <section className="space-y-3 rounded-xl border border-slate-200 bg-white p-5">
+        <h2 className="text-[15px] font-semibold text-slate-900">{lang === "uz" ? "Sertifikatlar" : lang === "ru" ? "Сертификаты" : "Certificates"}</h2>
+        <ul className="grid gap-2">
+          {[
+            { title: "Generative AI Automation", detail: "Vanderbilt University · Coursera · NITXIZDXRAK9", href: "https://www.coursera.org/account/accomplishments/specialization/certificate/NITXIZDXRAK9", verify: false },
+            { title: "Coursera · 141ED82F9JA6", detail: "Course certificate", href: "https://www.coursera.org/account/accomplishments/certificate/141ED82F9JA6", verify: false },
+            { title: "Coursera · Y328Y7TO4ZNP", detail: "Credential verification", href: "https://coursera.org/verify/Y328Y7TO4ZNP", verify: true },
+          ].map((certificate) => (
+            <li key={certificate.href} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 p-3">
+              <div className="min-w-0 break-words">
+                <p className="text-[14px] font-semibold text-slate-900">{certificate.title}</p>
+                <p className="mt-0.5 text-[12px] text-slate-500">{certificate.detail}</p>
+              </div>
+              <a href={certificate.href} target="_blank" rel="noopener noreferrer" className="shrink-0 rounded-lg border border-slate-300 px-3 py-2 text-[12px] font-medium text-slate-700 transition hover:bg-slate-100">
+                {certificate.verify ? (lang === "uz" ? "Tekshirish" : lang === "ru" ? "Проверить" : "Verify") : (lang === "uz" ? "Sertifikatni ochish" : lang === "ru" ? "Открыть сертификат" : "View certificate")} ↗
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="text-[12px] text-slate-500">{lang === "uz" ? "Kurs sahifasi (sertifikat emas): " : lang === "ru" ? "Страница курса (не сертификат): " : "Course page (not a certificate): "}<a href="https://www.coursera.org/learn/gpt-vision/home/module/2" target="_blank" rel="noopener noreferrer" className="font-medium underline">GPT Vision</a></p>
+      </section>
+
       {/* contact lives at the bottom of the bio */}
       <section id="contact" className="space-y-3 rounded-xl bg-slate-50 p-5">
         <h2 className="text-[15px] font-semibold text-slate-900">{ui.contact[lang]}</h2>
