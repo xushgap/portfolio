@@ -71,6 +71,33 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "yourhamyon",
+    name: "YourHamyon",
+    year: "2026",
+    stack: ["Telegram Mini App", "JavaScript", "Telegram Bot API", "Supabase", "Vercel"],
+    summary: {
+      uz: "Shaxsiy moliya, daromad, xarajat va qarzlarni boshqarish uchun Telegram Mini App",
+      en: "A Telegram Mini App for managing personal finances, income, expenses and debts",
+      ru: "Мини-приложение Telegram для управления личными финансами, доходами, расходами и долгами",
+    },
+    body: {
+      uz: [
+        "YourHamyon — Telegram orqali ishlaydigan shaxsiy moliya ilovasi. Daromad va xarajatlar hisobi, oylik statistika, byudjet limitlari hamda oldi-berdi bo‘limi mavjud.",
+        "Ilovada qarzlarni qisman yoki to‘liq qaytarilgan deb belgilash, oylik CSV hisobotlari, profil sozlamalari va tungi rejim ko‘zda tutilgan. Ma’lumotlar Supabase’da saqlanadi.",
+      ],
+      en: [
+        "YourHamyon is a personal finance app inside Telegram, with income and expense tracking, monthly statistics, budget limits and a debt ledger.",
+        "The app supports partial and full debt repayments, monthly CSV reports, profile settings and dark mode, with data stored in Supabase.",
+      ],
+      ru: [
+        "YourHamyon — приложение для личных финансов внутри Telegram с учётом доходов и расходов, ежемесячной статистикой, бюджетными лимитами и учётом долгов.",
+        "Предусмотрены частичное и полное погашение долгов, ежемесячные CSV-отчёты, настройки профиля и тёмная тема. Данные хранятся в Supabase.",
+      ],
+    },
+    live: "https://t.me/YourHamyon_Bot",
+    liveLabel: { uz: "Telegramda ochish", en: "Open in Telegram", ru: "Открыть в Telegram" } as L,
+  },
+  {
     slug: "foodradar-ai",
     name: "FoodRadar AI",
     year: "2026",
