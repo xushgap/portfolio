@@ -71,6 +71,33 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "navbatim",
+    name: "Navbatim",
+    year: "2026",
+    stack: ["Web App", "Online Booking", "Business Management", "Vercel"],
+    summary: {
+      uz: "Xizmatlarga onlayn navbat olish va bizneslar uchun bandlovlarni boshqarish platformasi",
+      en: "An online appointment booking and scheduling platform for service businesses",
+      ru: "Платформа онлайн-записи на услуги и управления бронированиями для бизнеса",
+    },
+    body: {
+      uz: [
+        "Navbatim — mijozlarga xizmatlarni topish va o‘zlariga qulay vaqtga onlayn yozilish imkonini beruvchi platforma.",
+        "Biznes egalari o‘z xizmatlari, ish kunlari va ish vaqtlarini sozlashi, bandlovlarni boshqarishi hamda shaxsiy havolasini Instagram yoki boshqa ijtimoiy tarmoqlarda ulashishi mumkin.",
+      ],
+      en: [
+        "Navbatim is a platform that lets customers discover services and book appointments online at a convenient time.",
+        "Business owners can configure services and working hours, manage appointments, and share their booking link on Instagram or other social platforms.",
+      ],
+      ru: [
+        "Navbatim — платформа, позволяющая клиентам находить услуги и записываться онлайн на удобное время.",
+        "Владельцы бизнеса могут настраивать услуги и рабочий график, управлять записями и делиться ссылкой для бронирования в Instagram и других социальных сетях.",
+      ],
+    },
+    live: "https://navbatim.vercel.app/",
+    liveLabel: { uz: "Saytni ochish", en: "Live demo", ru: "Открыть сайт" } as L,
+  },
+  {
     slug: "yourhamyon",
     name: "YourHamyon",
     year: "2026",
