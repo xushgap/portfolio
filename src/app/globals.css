@@ -14,7 +14,8 @@ body {
 ::-webkit-scrollbar-track { background: transparent; }
 
 /* Theme is independent of the selected macOS wallpaper. */
-.theme-toggle-surface { color: #475569; }
+.theme-toggle-surface { color: #475569; transition: color 0.25s ease; }
+.theme-surface { transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease; }
 [data-theme="dark"] .theme-toggle-surface { color: #e2e8f0; }
 [data-theme="dark"] .theme-surface {
   background: #17191f;

@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import Order from "@/components/Order";
 import Comments from "@/components/Comments";
 import { profile, projects, ui } from "@/content/data";
@@ -108,11 +109,19 @@ function ProjectsFolder() {
         {projects.length} {ui.files[lang]}
       </p>
       <ul className="grid gap-2.5">
-        {projects.map((p) => (
-          <li key={p.slug}>
-            <button
+        {projects.map((p, i) => (
+          <motion.li
+            key={p.slug}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.24, delay: Math.min(i * 0.03, 0.24), ease: [0.32, 0.72, 0, 1] }}
+          >
+            <motion.button
+              whileHover={{ x: 2 }}
+              whileTap={{ scale: 0.985 }}
+              transition={{ duration: 0.15 }}
               onClick={() => open(`project:${p.slug}` as AppId)}
-              className="flex w-full items-start gap-3 rounded-xl border border-slate-200 p-3.5 text-left transition hover:border-slate-900 hover:bg-slate-50"
+              className="flex w-full items-start gap-3 rounded-xl border border-slate-200 p-3.5 text-left transition-colors duration-200 hover:border-slate-900 hover:bg-slate-50"
             >
               <MarkdownIcon className="mt-0.5 h-9 w-9 shrink-0" />
               <span className="min-w-0">
@@ -122,8 +131,8 @@ function ProjectsFolder() {
                 </span>
                 <span className="mt-0.5 block text-[13px] leading-snug text-slate-500">{p.summary[lang]}</span>
               </span>
-            </button>
-          </li>
+            </motion.button>
+          </motion.li>
         ))}
       </ul>
     </div>

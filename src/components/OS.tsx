@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { MotionConfig } from "framer-motion";
 import { usePathname, useRouter } from "next/navigation";
 import { useOS, idForRoute, activeRoute } from "@/lib/os";
 import Desktop from "@/components/Desktop";
@@ -81,8 +82,10 @@ export default function OS({ slug = [] }: { slug?: string[] }) {
     return <SeoContent slug={slug} />;
   }
   return (
-    <div data-theme={theme} className="portfolio-theme">
-      {isMobile ? <Phone /> : <Desktop />}
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div data-theme={theme} className="portfolio-theme">
+        {isMobile ? <Phone /> : <Desktop />}
+      </div>
+    </MotionConfig>
   );
 }
