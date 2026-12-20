@@ -57,8 +57,11 @@ export default function Phone() {
       {/* home screen */}
       <div className="relative z-10 flex h-[calc(100%-3rem)] flex-col px-6 pt-8">
         <div className="mb-8 text-center">
-          <p className="text-[19px] font-semibold tracking-tight">ShoxjahonOS</p>
-          <p className={`text-[13px] ${dark ? "text-white/50" : "text-slate-500"}`}>{profile.role[lang]}</p>
+          <p className={`text-[11px] font-medium uppercase tracking-[0.18em] ${dark ? "text-white/55" : "text-slate-500"}`}>
+            ShoxjahonOS
+          </p>
+          <h1 className="mt-0.5 text-[22px] font-semibold tracking-tight">{profile.name}</h1>
+          <p className={`text-[13px] ${dark ? "text-white/65" : "text-slate-600"}`}>{profile.role[lang]}</p>
         </div>
 
         <div className="grid grid-cols-4 gap-x-4 gap-y-6">

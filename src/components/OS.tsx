@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useOS, idForRoute, activeRoute } from "@/lib/os";
 import Desktop from "@/components/Desktop";
 import Phone from "@/components/Phone";
+import SeoContent from "@/components/SeoContent";
 
 function useIsMobile() {
   const [mobile, setMobile] = useState<boolean | null>(null);
@@ -18,12 +19,13 @@ function useIsMobile() {
   return mobile;
 }
 
-export default function OS() {
+export default function OS({ slug = [] }: { slug?: string[] }) {
   const router = useRouter();
   const pathname = usePathname();
   const isMobile = useIsMobile();
-  const theme = useOS(s => s.theme);
-  const lang = useOS(s => s.lang);
+  const theme = useOS((s) => s.theme);
+  const lang = useOS((s) => s.lang);
+  const hydratedRoute = useRef(false);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -36,15 +38,26 @@ export default function OS() {
 
   /* URL -> windows (deep links + browser back/forward) */
   useEffect(() => {
-    if (pathname === current) return;
     const id = idForRoute(pathname);
-    if (id) open(id);
-    else if (pathname === "/") closeAll();
+    if (id && pathname !== current) {
+      open(id);
+      hydratedRoute.current = false;
+      return;
+    }
+    if (pathname === "/" && current !== "/") {
+      closeAll();
+      return;
+    }
+    hydratedRoute.current = true;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 
   /* windows -> URL (topmost window defines the address) */
   useEffect(() => {
+    if (!hydratedRoute.current) {
+      if (current === pathname) hydratedRoute.current = true;
+      return;
+    }
     if (current !== window.location.pathname) {
       router.push(current, { scroll: false });
     }
@@ -65,7 +78,11 @@ export default function OS() {
   }, []);
 
   if (isMobile === null) {
-    return <div className="h-[100dvh] w-full bg-[#0f1115]" />;
+    return <SeoContent slug={slug} />;
   }
-  return <div data-theme={theme} className="portfolio-theme">{isMobile ? <Phone /> : <Desktop />}</div>;
+  return (
+    <div data-theme={theme} className="portfolio-theme">
+      {isMobile ? <Phone /> : <Desktop />}
+    </div>
+  );
 }

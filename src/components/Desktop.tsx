@@ -248,13 +248,89 @@ export default function Desktop() {
         </AnimatePresence>
 
         {visible.length === 0 && (
-          <p
-            className={`pointer-events-none absolute bottom-24 left-1/2 -translate-x-1/2 text-[12.5px] ${
-              dark ? "text-white/35" : "text-slate-500"
-            }`}
-          >
-            {ui.hint[lang]}
-          </p>
+          <>
+            <section
+              aria-label={profile.name}
+              className="pointer-events-none absolute inset-0 z-0 flex flex-col items-center justify-center px-6 text-center"
+            >
+              <p
+                className={`text-[11px] font-medium uppercase tracking-[0.22em] ${
+                  dark ? "text-white/55" : "text-slate-600/80"
+                }`}
+              >
+                ShoxjahonOS · {profile.location[lang]}
+              </p>
+              <h1
+                className={`mt-2 text-3xl font-semibold tracking-tight sm:text-5xl ${
+                  dark ? "text-white/95 drop-shadow-[0_2px_18px_rgba(0,0,0,0.45)]" : "text-slate-900/90"
+                }`}
+              >
+                {profile.name}
+              </h1>
+              <p
+                className={`mt-2 max-w-md text-[14px] sm:text-[15px] ${
+                  dark ? "text-white/70" : "text-slate-700/85"
+                }`}
+              >
+                {profile.role[lang]} — Web Apps, Telegram Bots, CRM, SaaS &amp; AI
+              </p>
+              <nav
+                aria-label="Portfolio sections"
+                className="pointer-events-auto mt-5 flex flex-wrap justify-center gap-2 text-[12.5px] font-medium"
+              >
+                <a
+                  href="/about"
+                  onClick={(e) => { e.preventDefault(); open("about"); }}
+                  className={`rounded-full border px-3.5 py-1.5 backdrop-blur-sm transition ${
+                    dark
+                      ? "border-white/20 bg-white/10 text-white/90 hover:bg-white/20"
+                      : "border-black/15 bg-white/60 text-slate-800 hover:bg-white/85"
+                  }`}
+                >
+                  {lang === "uz" ? "Men haqimda" : lang === "ru" ? "Обо мне" : "About"}
+                </a>
+                <a
+                  href="/projects"
+                  onClick={(e) => { e.preventDefault(); open("projects"); }}
+                  className={`rounded-full border px-3.5 py-1.5 backdrop-blur-sm transition ${
+                    dark
+                      ? "border-white/20 bg-white/10 text-white/90 hover:bg-white/20"
+                      : "border-black/15 bg-white/60 text-slate-800 hover:bg-white/85"
+                  }`}
+                >
+                  {lang === "uz" ? "Loyihalar" : lang === "ru" ? "Проекты" : "Projects"}
+                </a>
+                <a
+                  href="/cv"
+                  className={`rounded-full border px-3.5 py-1.5 backdrop-blur-sm transition ${
+                    dark
+                      ? "border-white/20 bg-white/10 text-white/90 hover:bg-white/20"
+                      : "border-black/15 bg-white/60 text-slate-800 hover:bg-white/85"
+                  }`}
+                >
+                  CV
+                </a>
+                <a
+                  href="/order"
+                  onClick={(e) => { e.preventDefault(); open("order"); }}
+                  className={`rounded-full border px-3.5 py-1.5 backdrop-blur-sm transition ${
+                    dark
+                      ? "border-white/20 bg-white/10 text-white/90 hover:bg-white/20"
+                      : "border-black/15 bg-white/60 text-slate-800 hover:bg-white/85"
+                  }`}
+                >
+                  {lang === "uz" ? "Buyurtma" : lang === "ru" ? "Заказать" : "Order"}
+                </a>
+              </nav>
+            </section>
+            <p
+              className={`pointer-events-none absolute bottom-24 left-1/2 -translate-x-1/2 text-[12.5px] ${
+                dark ? "text-white/40" : "text-slate-600/75"
+              }`}
+            >
+              {ui.hint[lang]}
+            </p>
+          </>
         )}
 
         {/* dock */}

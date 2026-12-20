@@ -2,7 +2,7 @@ export type Lang = "uz" | "en" | "ru";
 export type L = Record<Lang, string>;
 
 export const profile = {
-  name: "Shohjahon Bekchanov",
+  name: "Shoxjahon Bekchanov",
   role: {
     uz: "Full-stack dasturchi",
     en: "Full-Stack Developer", ru: "Full-stack разработчик",
@@ -10,13 +10,13 @@ export const profile = {
   location: { uz: "Xiva, Xorazm, O'zbekiston", en: "Khiva, Khorezm, Uzbekistan", ru: "Хива, Хорезм, Узбекистан" } as L,
   bio: {
     uz: [
-      "Salom! Men Shohjahon Bekchanov, O'zbekistonning Xiva shahridan bo'lgan full-stack yo'nalishidagi dasturchiman. Texnologiyalar, dizayn va yangi raqamli mahsulotlar yaratishga qiziqaman.",
+      "Salom! Men Shoxjahon Bekchanov, O'zbekistonning Xiva shahridan bo'lgan full-stack yo'nalishidagi dasturchiman. Texnologiyalar, dizayn va yangi raqamli mahsulotlar yaratishga qiziqaman.",
       "Dasturlashda g'oyani shakllantirishdan boshlab, interfeys dizayni, front-end, back-end va ma'lumotlar bazasigacha bo'lgan jarayonlar bilan shug'ullanaman. Zamonaviy veb-saytlar, landing page'lar, Telegram botlar, Mini App'lar, CRM tizimlari va SaaS platformalarini yarataman.",
       "Loyihalarimda sodda va tushunarli interfeys, moslashuvchan dizayn hamda amaliy funksionallikka e'tibor beraman. AI integratsiyasi, avtomatlashtirish va interaktiv veb-tajribalar ham qiziqishlarim qatoriga kiradi.",
       "Hozir bilim va tajribamni oshirish, shaxsiy loyihalarimni rivojlantirish va xalqaro mijozlar bilan ishlash ustida harakat qilyapman. Fiverr orqali ham freelance xizmatlarimni taklif qilaman.",
     ],
     en: [
-      "Hi! I'm Shohjahon Bekchanov, a developer based in Khiva, Uzbekistan, focused on full-stack development. I'm interested in technology, design, and building new digital products.",
+      "Hi! I'm Shoxjahon Bekchanov, a developer based in Khiva, Uzbekistan, focused on full-stack development. I'm interested in technology, design, and building new digital products.",
       "I enjoy the entire development process, from shaping an idea and designing its interface to working on the front end, back end, and database. I build modern websites, landing pages, Telegram bots, Mini Apps, CRM systems, and SaaS platforms.",
       "My projects emphasize clear interfaces, responsive design, and practical functionality. I'm also interested in AI integration, automation, and interactive web experiences.",
       "I'm currently developing my skills, improving my personal projects, and working toward collaborating with international clients. I also offer freelance services on Fiverr.",

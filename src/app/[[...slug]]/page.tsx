@@ -1,11 +1,27 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "@/lib/site";
+import {
+  OG_IMAGE,
+  PERSON_ALT_NAMES,
+  PERSON_NAME,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+} from "@/lib/site";
 import OS from "@/components/OS";
-import SeoContent from "@/components/SeoContent";
 import { projects, profile } from "@/content/data";
 
 type Props = { params: { slug?: string[] } };
+
+const VALID_ROOT_SLUGS = ["about", "projects", "comments", "order"];
+
+function isValidSlug(s: string[]) {
+  if (s.length === 0) return true;
+  if (s.length === 1) return VALID_ROOT_SLUGS.includes(s[0]);
+  if (s.length === 2 && s[0] === "projects") return projects.some((p) => p.slug === s[1]);
+  return false;
+}
 
 export function generateStaticParams() {
   return [
@@ -20,30 +36,226 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: Props): Metadata {
   const s = params.slug ?? [];
-  const base = `${SITE_NAME} — ${profile.name} | Full-Stack Developer`;
-  const url = SITE_URL + (s.length ? "/" + s.join("/") : "/");
-  const canonical = { alternates: { canonical: url } };
-  if (s.length > 2 || (s.length === 2 && (s[0] !== "projects" || !projects.some(p => p.slug === s[1]))) || (s.length === 1 && !["about","projects","comments","order"].includes(s[0]))) return { title: "404", robots: { index: false, follow: false } };
+  if (!isValidSlug(s)) return { title: "404", robots: { index: false, follow: false } };
+
+  const url = s.length ? `${SITE_URL}/${s.join("/")}` : SITE_URL;
+  const baseMeta = {
+    alternates: { canonical: url },
+  };
+
   if (s[0] === "projects" && s[1]) {
-    const p = projects.find((x) => x.slug === s[1]);
-    if (p) return { ...canonical, title: `${p.name} — ${SITE_NAME}`, description: p.summary.en, openGraph: { url, title: `${p.name} — ${SITE_NAME}`, description: p.summary.en, siteName: SITE_NAME } };
+    const p = projects.find((x) => x.slug === s[1])!;
+    const title = `${p.name} — ${PERSON_NAME} | ${SITE_NAME}`;
+    const description = `${p.name} by ${PERSON_NAME}: ${p.summary.en}`;
+    return {
+      ...baseMeta,
+      title,
+      description,
+      openGraph: { type: "article", url, title, description, siteName: SITE_NAME, images: [OG_IMAGE] },
+      twitter: { card: "summary_large_image", title, description, images: [OG_IMAGE.url] },
+    };
   }
-  if (s[0] === "projects") return { ...canonical, title: `Projects — ${SITE_NAME}`, description: "Projects I have worked on." };
-  if (s[0] === "order") return { ...canonical, title: `Order a Project — ${SITE_NAME}`, description: "Request a website, Telegram bot, CRM, or other digital service." };
-  if (s[0] === "comments") return { ...canonical, title: `Comments — ${SITE_NAME}`, description: "Leave feedback about the portfolio." };
-  if (s[0] === "about") return { ...canonical, title: `About — ${SITE_NAME}`, description: profile.bio.en[0] };
-  return { ...canonical, title: base, description: SITE_DESCRIPTION };
+  if (s[0] === "projects") {
+    const title = `Projects by ${PERSON_NAME} — ${SITE_NAME}`;
+    const description = `Explore web apps, SaaS platforms, Telegram bots, and Mini Apps created by ${PERSON_NAME} (${SITE_NAME}).`;
+    return {
+      ...baseMeta,
+      title,
+      description,
+      openGraph: { type: "website", url, title, description, siteName: SITE_NAME, images: [OG_IMAGE] },
+      twitter: { card: "summary_large_image", title, description, images: [OG_IMAGE.url] },
+    };
+  }
+  if (s[0] === "order") {
+    const title = `Order a Project — ${PERSON_NAME} | ${SITE_NAME}`;
+    const description = `Hire ${PERSON_NAME} for websites, web apps, Telegram bots, Mini Apps, CRM systems, SaaS, and AI integration.`;
+    return {
+      ...baseMeta,
+      title,
+      description,
+      openGraph: { type: "website", url, title, description, siteName: SITE_NAME, images: [OG_IMAGE] },
+      twitter: { card: "summary_large_image", title, description, images: [OG_IMAGE.url] },
+    };
+  }
+  if (s[0] === "comments") {
+    const title = `Comments — ${PERSON_NAME} | ${SITE_NAME}`;
+    const description = `Leave feedback or read comments on ${PERSON_NAME}’s portfolio (${SITE_NAME}).`;
+    return {
+      ...baseMeta,
+      title,
+      description,
+      openGraph: { type: "website", url, title, description, siteName: SITE_NAME, images: [OG_IMAGE] },
+      twitter: { card: "summary_large_image", title, description, images: [OG_IMAGE.url] },
+    };
+  }
+  if (s[0] === "about") {
+    const title = `About ${PERSON_NAME} — Full-Stack Developer | ${SITE_NAME}`;
+    const description = profile.bio.en[0];
+    return {
+      ...baseMeta,
+      title,
+      description,
+      openGraph: { type: "profile", url, title, description, siteName: SITE_NAME, images: [OG_IMAGE] },
+      twitter: { card: "summary_large_image", title, description, images: [OG_IMAGE.url] },
+    };
+  }
+  return {
+    ...baseMeta,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    openGraph: { type: "website", url: SITE_URL, title: SITE_TITLE, description: SITE_DESCRIPTION, siteName: SITE_NAME, images: [OG_IMAGE] },
+    twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION, images: [OG_IMAGE.url] },
+  };
+}
+
+function buildSchema(s: string[]) {
+  const personId = `${SITE_URL}/#person`;
+  const websiteId = `${SITE_URL}/#website`;
+
+  const personNode = {
+    "@type": "Person",
+    "@id": personId,
+    name: PERSON_NAME,
+    givenName: "Shoxjahon",
+    familyName: "Bekchanov",
+    alternateName: PERSON_ALT_NAMES,
+    url: SITE_URL,
+    email: "mailto:bekchanovv1@gmail.com",
+    jobTitle: "Full-Stack Developer",
+    description: SITE_DESCRIPTION,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Khiva",
+      addressRegion: "Khorezm",
+      addressCountry: "UZ",
+    },
+    knowsAbout: [
+      "Full-Stack Development",
+      "Next.js",
+      "React",
+      "TypeScript",
+      "JavaScript",
+      "Python",
+      "Tailwind CSS",
+      "Telegram Bot API",
+      "Telegram Mini Apps",
+      "Supabase",
+      "PostgreSQL",
+      "SaaS",
+      "CRM",
+      "AI Integration",
+    ],
+    hasCredential: [
+      {
+        "@type": "EducationalOccupationalCredential",
+        name: "Generative AI Automation",
+        credentialCategory: "specialization",
+        url: "https://www.coursera.org/account/accomplishments/specialization/certificate/NITXIZDXRAK9",
+        recognizedBy: { "@type": "Organization", name: "Vanderbilt University / Coursera" },
+      },
+    ],
+    sameAs: [
+      "https://github.com/xushgap",
+      "https://www.fiverr.com/shbvv1",
+      "https://t.me/shbvv1",
+    ],
+  };
+
+  const websiteNode = {
+    "@type": "WebSite",
+    "@id": websiteId,
+    name: SITE_NAME,
+    alternateName: ["Shoxjahon OS", `${PERSON_NAME} Portfolio`],
+    url: SITE_URL,
+    description: SITE_DESCRIPTION,
+    publisher: { "@id": personId },
+    inLanguage: ["en", "uz", "ru"],
+  };
+
+  if (s.length === 0) {
+    return {
+      "@context": "https://schema.org",
+      "@graph": [
+        websiteNode,
+        personNode,
+        {
+          "@type": "ProfilePage",
+          "@id": `${SITE_URL}/#profilepage`,
+          url: SITE_URL,
+          name: SITE_TITLE,
+          description: SITE_DESCRIPTION,
+          isPartOf: { "@id": websiteId },
+          mainEntity: { "@id": personId },
+        },
+      ],
+    };
+  }
+
+  if (s[0] === "projects" && s[1]) {
+    const p = projects.find((x) => x.slug === s[1])!;
+    const url = `${SITE_URL}/projects/${p.slug}`;
+    return {
+      "@context": "https://schema.org",
+      "@graph": [
+        personNode,
+        {
+          "@type": "CreativeWork",
+          name: p.name,
+          url,
+          description: p.summary.en,
+          author: { "@id": personId },
+          datePublished: `${p.year}-01-01`,
+          keywords: p.stack.join(", "),
+          ...(p.live ? { sameAs: p.live } : {}),
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: PERSON_NAME, item: SITE_URL },
+            { "@type": "ListItem", position: 2, name: "Projects", item: `${SITE_URL}/projects` },
+            { "@type": "ListItem", position: 3, name: p.name, item: url },
+          ],
+        },
+      ],
+    };
+  }
+
+  const labelMap: Record<string, string> = {
+    about: "About",
+    projects: "Projects",
+    order: "Order",
+    comments: "Comments",
+  };
+  const label = labelMap[s[0]] ?? s[0];
+  const url = `${SITE_URL}/${s[0]}`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      personNode,
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: PERSON_NAME, item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: label, item: url },
+        ],
+      },
+    ],
+  };
 }
 
 export default function Page({ params }: Props) {
   const s = params.slug ?? [];
-  if (s.length > 2 || (s.length === 2 && (s[0] !== "projects" || !projects.some(p => p.slug === s[1]))) || (s.length === 1 && !["about","projects","comments","order"].includes(s[0]))) notFound();
-  const schema = { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, alternateName: "Shoxjahon OS", url: SITE_URL + "/" };
+  if (!isValidSlug(s)) notFound();
+  const schema = buildSchema(s);
+
   return (
     <>
-      {s.length === 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />}
-      <SeoContent />
-      <OS />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
+      />
+      <OS slug={s} />
     </>
   );
 }
