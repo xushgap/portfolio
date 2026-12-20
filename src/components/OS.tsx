@@ -65,11 +65,11 @@ export default function OS({ slug = [] }: { slug?: string[] }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [current]);
 
-  /* Esc closes the focused window */
+  /* Esc closes the topmost visible window */
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      const ws = useOS.getState().windows;
+      const ws = useOS.getState().windows.filter((w) => !w.min);
       if (!ws.length) return;
       const top = ws.reduce((a, b) => (a.z > b.z ? a : b));
       useOS.getState().close(top.id);

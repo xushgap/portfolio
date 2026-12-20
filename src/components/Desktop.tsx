@@ -115,7 +115,7 @@ function Window({
       style={{ x, y, zIndex: w.z, width: widthFor(w.id), left: 0, top: 0 }}
       initial={{ opacity: 1 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0, transition: { duration: 0.24, ease: EASE_MAC } }}
+      exit={{ opacity: 1, transition: { duration: 0.24 } }}
       onPointerDown={() => {
         if (!w.min) focus(w.id);
       }}
