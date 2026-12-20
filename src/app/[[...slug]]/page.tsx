@@ -156,6 +156,7 @@ function buildSchema(s: string[]) {
     ],
     sameAs: [
       "https://github.com/xushgap",
+      "https://dev.to/xushgap",
       "https://www.fiverr.com/shbvv1",
       "https://t.me/shbvv1",
     ],
