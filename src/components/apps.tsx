@@ -57,9 +57,8 @@ function About() {
         <h2 className="text-[15px] font-semibold text-slate-900">{lang === "uz" ? "Sertifikatlar" : lang === "ru" ? "Сертификаты" : "Certificates"}</h2>
         <ul className="grid gap-2">
           {[
-            { title: "Generative AI Automation", detail: "Vanderbilt University · Coursera · NITXIZDXRAK9", href: "https://www.coursera.org/account/accomplishments/specialization/certificate/NITXIZDXRAK9", verify: false },
-            { title: "Coursera · 141ED82F9JA6", detail: "Course certificate", href: "https://www.coursera.org/account/accomplishments/certificate/141ED82F9JA6", verify: false },
-            { title: "Coursera · Y328Y7TO4ZNP", detail: "Credential verification", href: "https://coursera.org/verify/Y328Y7TO4ZNP", verify: true },
+            { title: "Generative AI Automation", detail: "Vanderbilt University · Coursera · NITXIZDXRAK9", href: "https://www.coursera.org/account/accomplishments/specialization/certificate/NITXIZDXRAK9" },
+            { title: "Coursera · 141ED82F9JA6", detail: "Course certificate", href: "https://www.coursera.org/account/accomplishments/certificate/141ED82F9JA6" },
           ].map((certificate) => (
             <li key={certificate.href} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 p-3">
               <div className="min-w-0 break-words">
@@ -67,7 +66,7 @@ function About() {
                 <p className="mt-0.5 text-[12px] text-slate-500">{certificate.detail}</p>
               </div>
               <a href={certificate.href} target="_blank" rel="noopener noreferrer" className="shrink-0 rounded-lg border border-slate-300 px-3 py-2 text-[12px] font-medium text-slate-700 transition hover:bg-slate-100">
-                {certificate.verify ? (lang === "uz" ? "Tekshirish" : lang === "ru" ? "Проверить" : "Verify") : (lang === "uz" ? "Sertifikatni ochish" : lang === "ru" ? "Открыть сертификат" : "View certificate")} ↗
+                {lang === "uz" ? "Sertifikatni ochish" : lang === "ru" ? "Открыть сертификат" : "View certificate"} ↗
               </a>
             </li>
           ))}

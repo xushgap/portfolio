@@ -71,6 +71,33 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "moviefornight",
+    name: "MovieForNight",
+    year: "2026",
+    stack: ["Web App", "JavaScript", "Supabase", "Telegram MTProto", "Telegram Bot API", "Vercel"],
+    summary: {
+      uz: "Kino, serial va multfilmlar uchun minimalistik onlayn striming platformasi",
+      en: "A minimalist online streaming platform for movies, series, and cartoons",
+      ru: "Минималистичная онлайн-платформа для просмотра фильмов, сериалов и мультфильмов",
+    },
+    body: {
+      uz: [
+        "MovieForNight — kino, multfilm va ko‘p qismli seriallarni qulay tomosha qilish uchun yaratilgan veb platforma. Unda qidiruv, Top 100, UZ/RU til almashish, Supabase autentifikatsiyasi va ikki tomonlama support tizimi mavjud.",
+        "Videolar Telegram MTProto orqali saqlanib, HTTP Range striming yordamida to‘g‘ridan-to‘g‘ri brauzer pleyerida ijro etiladi; kontentni boshqarish esa maxsus admin Telegram bot orqali amalga oshiriladi.",
+      ],
+      en: [
+        "MovieForNight is a minimalist streaming web platform for movies, cartoons, and multi-season series, featuring search, Top 100, UZ/RU language switching, Supabase authentication, and two-way support chat.",
+        "Videos are delivered via Telegram MTProto with HTTP Range streaming directly in the browser player, while content uploads and management run through a dedicated admin Telegram bot.",
+      ],
+      ru: [
+        "MovieForNight — минималистичная веб-платформа для просмотра фильмов, мультфильмов и многосезонных сериалов с поиском, разделом Топ 100, переключением языка UZ/RU, авторизацией через Supabase и двусторонней поддержкой.",
+        "Видео передаются через Telegram MTProto с поддержкой HTTP Range прямо в браузерном плеере, а управление контентом ведётся через отдельного админ Telegram-бота.",
+      ],
+    },
+    live: "https://moviefornight.vercel.app",
+    liveLabel: { uz: "Saytni ochish", en: "Live demo", ru: "Открыть сайт" } as L,
+  },
+  {
     slug: "navbatim",
     name: "Navbatim",
     year: "2026",
